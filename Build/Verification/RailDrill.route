@@ -1,0 +1,22 @@
+fixture 2 RailLanding 0 Awake Shifted Grapple ValveLock ValveOpen
+wait .5
+face 54130 0 1210
+hook
+mode 3
+untilx 56200
+shift
+probe 1
+clock .5
+untilx 59900
+shift
+mode 3
+untilx 62100
+shift
+untilx 66100
+shift
+mode 3
+untilx 69600
+wait 1.05
+walk 70400 0
+checkpoint RailExit
+waitsave

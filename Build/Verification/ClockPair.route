@@ -1,0 +1,5 @@
+fixture 2 RailLanding 0 Awake Shifted Grapple
+wait .65
+jump
+wait .09
+clockpair SteamLizard WindOne

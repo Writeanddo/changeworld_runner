@@ -1,0 +1,63 @@
+screen 0
+key Enter
+ready
+walk 865 0
+key LeftShift
+walk 2434 0
+walk 3350 0
+realm 0
+walk 4750 80
+walk 5690 177
+ground
+halt
+portrait NorthWelder 475 38 21
+shot Spider_01 NorthWelder
+wait .42
+shot Spider_02 NorthWelder
+wait .42
+shot Spider_03 NorthWelder
+wait .42
+shot Spider_04 NorthWelder
+wait .42
+shot Spider_05 NorthWelder
+wait .42
+shot Spider_06 NorthWelder
+wait .42
+shot Spider_07 NorthWelder
+wait .42
+shot Spider_08 NorthWelder
+wait .42
+backview
+walk 6010 240
+walk 6215 266
+faceactor NorthWelder
+key LeftMouseButton
+impulse NorthWelder
+stunned NorthWelder
+portrait NorthWelder 475 38 21
+shot Spider_Counter NorthWelder
+backview
+realm 1
+walk 7270 385 105
+walk 8640 422
+ground
+halt
+portrait SpringLizard 495 37 15
+shot Lizard_01 SpringLizard
+wait .42
+shot Lizard_02 SpringLizard
+wait .42
+shot Lizard_03 SpringLizard
+wait .42
+shot Lizard_04 SpringLizard
+wait .42
+shot Lizard_05 SpringLizard
+wait .42
+shot Lizard_06 SpringLizard
+wait .42
+shot Lizard_07 SpringLizard
+wait .42
+shot Lizard_08 SpringLizard
+wait .42
+backview
+waitsave

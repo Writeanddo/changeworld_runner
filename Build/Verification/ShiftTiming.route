@@ -1,0 +1,11 @@
+fixture 0 BridgeHead 0 Awake Shifted Grapple
+wait .55
+jump
+wait .09
+shift
+reject
+wait .59
+reject
+wait .23
+shift
+wait .7

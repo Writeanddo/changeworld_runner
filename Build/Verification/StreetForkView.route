@@ -1,0 +1,11 @@
+continue
+checkpoint StreetMouth
+has Grapple
+realm 0
+walk 17460 0
+view 3 5
+wait 4.7
+shot StreetIronWide
+shift
+wait .8
+shot StreetCloudWide

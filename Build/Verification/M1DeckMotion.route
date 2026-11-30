@@ -1,0 +1,48 @@
+screen 0
+key Enter
+ready
+wait .5
+walk 865 0
+realm 1
+walk 1900 0
+halt
+ground
+view 1 -22
+wait .6
+press W
+shot Cloud_01
+shot Cloud_02
+shot Cloud_03
+shot Cloud_04
+shot Cloud_05
+shot Cloud_06
+shot Cloud_07
+shot Cloud_08
+shot Cloud_09
+shot Cloud_10
+shot Cloud_11
+shot Cloud_12
+release W
+halt
+walk 1900 0
+halt
+ground
+realm 0
+view 1 -22
+wait .75
+press W
+shot Iron_01
+shot Iron_02
+shot Iron_03
+shot Iron_04
+shot Iron_05
+shot Iron_06
+shot Iron_07
+shot Iron_08
+shot Iron_09
+shot Iron_10
+shot Iron_11
+shot Iron_12
+release W
+halt
+waitsave

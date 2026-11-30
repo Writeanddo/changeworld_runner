@@ -1,0 +1,8 @@
+fixture 0 BridgeHead 1 Awake Shifted
+wait 4.8
+view 3 2
+wait .25
+shot CuffShown
+cuffvisible 0
+shot CuffHidden
+cuffvisible 1

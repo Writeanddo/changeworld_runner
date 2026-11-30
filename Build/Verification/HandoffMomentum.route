@@ -1,0 +1,33 @@
+continue
+checkpoint StreetMouth
+has Awake
+has Grapple
+realm 0
+wait .55
+walk 17700 0
+walk 18170 -435
+walk 18364 -435
+wait .22
+face 18595 -435 292
+key LeftMouseButton
+stunned WestRoofWelder
+walk 18585 -435 24
+ground
+support WestRoofWelder
+face 19795 -435 518
+aimed WestForgeClip
+motionbegin EarlyRelease
+key SpaceBar
+wait .10
+key RightMouseButton
+mode 1
+wait .385
+key SpaceBar
+mode 0
+ground
+landingrange 19640 21000 375 430
+wait .10
+key SpaceBar
+stamp Rejump
+wait .12
+motionend

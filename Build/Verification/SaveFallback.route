@@ -1,0 +1,6 @@
+continue
+ready
+checkpoint Lookout
+has BridgeBoth
+lacks Grapple
+waitsave

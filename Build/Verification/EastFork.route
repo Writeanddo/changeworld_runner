@@ -1,0 +1,48 @@
+continue
+checkpoint CraneLanding
+realm 0
+wait .4
+walk 21400 0
+walk 21690 160
+walk 22115 85
+walk 22315 85
+wait .16
+face 22545 85 352
+key LeftMouseButton
+stunned EastRoofWelder
+walk 22542 85 23
+ground
+support EastRoofWelder
+key SpaceBar
+face 23820 185 818
+aimed EastForgeClip
+key RightMouseButton
+mode 1
+ground
+landingrange 23600 25280 650 710
+stamp EastLow
+title
+waitsave
+continue
+checkpoint CraneLanding
+realm 1
+wait .4
+walk 21450 0
+walk 21600 185
+walk 22080 980
+walk 22240 980
+wait .16
+face 22376 980 502
+key LeftMouseButton
+stunned EastBriars
+walk 22485 980
+face 23805 1110 1203
+aimed EastEavesLamp
+key RightMouseButton
+mode 2
+ground
+landingrange 23620 25820 1050 1110
+stamp EastHigh
+view -30 -11
+wait .035
+shot EastGallery

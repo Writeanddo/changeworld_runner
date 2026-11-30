@@ -1,0 +1,57 @@
+continue
+wait .55
+walk 77900 220
+walk 78500 -510
+walk 78779.7 -470.3 45
+walk 80300.0 -1100.0 45
+walk 81820.3 -470.3 45
+realm 0
+walk 82450.0 1050.0 45
+walk 81820.3 2570.3 45
+walk 80300.0 3200.0 45
+realm 1
+walk 78779.7 2570.3 45
+walk 78150.0 1050.0 45
+walk 78779.7 -470.3 45
+walk 80300.0 -1100.0 45
+realm 0
+walk 81820.3 -470.3 45
+walk 82450.0 1050.0 45
+walk 81820.3 2570.3 45
+realm 1
+walk 80300.0 3200.0 45
+walk 78779.7 2570.3 45
+walk 78150.0 1050.0 45
+walk 78779.7 -470.3 45
+realm 0
+walk 80300.0 -1100.0 45
+walk 81820.3 -470.3 45
+realm 1
+walk 82450.0 1050.0 45
+walk 81820.3 2570.3 45
+walk 80300 1720
+walk 79720 1770
+wait .21
+realm 0
+face 79551 1950 6585
+use
+has CoreIron
+realm 1
+face 79551 1950 6585
+use
+has CoreCloud
+walk 78900 1720
+wait .44
+checkpoint Terrace
+waitsave
+title
+continue
+checkpoint Terrace
+walk 78780 1720
+wait .26
+face 78630 1720 6561
+shot 08-Terrace
+use
+wait 8.4
+has Ending
+waitsave

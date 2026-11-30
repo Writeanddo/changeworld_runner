@@ -1,0 +1,10 @@
+fixture 0 RootFar 0 Awake Shifted
+wait .48
+walk 6210 444
+wait .35
+face 6430 468 182
+counter4 NorthWelder
+walk 6458 278
+watchstrike NorthWelder
+shot Wound
+watchretry

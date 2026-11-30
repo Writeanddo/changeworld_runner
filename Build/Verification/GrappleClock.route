@@ -1,0 +1,13 @@
+fixture 1 StreetMouth 0 Awake Shifted Grapple
+wait .5
+walk 18470 0
+face 19870 0 555
+hook
+wait .07
+shift
+face 19870 0 555
+pullrate WindBranch
+wait 1.45
+walk 20100 0
+checkpoint CraneLanding
+waitsave

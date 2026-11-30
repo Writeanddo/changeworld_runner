@@ -1,0 +1,8 @@
+fixture 1 RoofLanding 0 Awake Shifted Grapple
+wait .5
+walk 24800 620
+windup RooftopHound
+shift
+barrier RooftopHound
+shift
+oldsafe RooftopHound

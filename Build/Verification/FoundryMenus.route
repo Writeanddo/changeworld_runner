@@ -1,0 +1,39 @@
+screen 0
+hands 0
+key Enter
+screen 4
+hands 0
+shot 02-Confirm
+key Escape
+screen 0
+key Down
+key Enter
+ready
+checkpoint CanalMouth
+key Escape
+screen 2
+hands 0
+shot 02-Pause
+key Down
+key Down
+key Enter
+screen 3
+hands 0
+shot 02-PauseSettings
+key Escape
+screen 2
+key Escape
+ready
+hands 1
+realm 0
+view 0 0
+wait 4.25
+key Tab
+wait .30
+shot 12-GuideOn
+wait 2.0
+shot 12-GuideFaded
+wait 2.1
+shot 12-ObjectiveFaded
+waitsave
+

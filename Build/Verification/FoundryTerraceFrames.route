@@ -1,0 +1,28 @@
+screen 0
+key Down
+key Enter
+ready
+checkpoint Terrace
+view -31 -13
+wait 1.8
+measure TerraceNative
+key LeftShift
+wait 1.1
+view 2 -10
+key LeftShift
+wait 1.1
+view 27 -10
+key LeftShift
+wait 1.1
+view 88 -12
+key LeftShift
+wait 1.1
+view 131 -14
+key LeftShift
+wait 1.1
+view 172 -7
+key LeftShift
+wait 1.1
+endmeasure
+waitsave
+

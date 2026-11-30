@@ -1,0 +1,21 @@
+screen 0
+key Down
+key Enter
+ready
+checkpoint Terrace
+lacks CoreBoth
+walk 78790 1720
+face 78630 1720 6561
+key E
+wait 8.4
+screen 5
+hands 0
+has Ending
+waitsave
+shot 22-Ending
+key Enter
+screen 0
+key Down
+key Down
+key Down
+exitbutton

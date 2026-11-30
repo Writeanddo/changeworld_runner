@@ -1,0 +1,10 @@
+fixture 2 RailLanding 0 Awake Shifted Grapple
+wait .55
+face 54130 0 1210
+hook
+untilx 55950
+jump
+mode 0
+wait 3.2
+at 53800 0 1114 390
+checkpoint RailLanding

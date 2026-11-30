@@ -1,0 +1,34 @@
+continue
+checkpoint StreetMouth
+has Awake
+has Grapple
+realm 0
+wait .55
+walk 17700 0
+walk 18170 -435
+walk 18364 -435
+wait .22
+face 18595 -435 292
+shot OldStreetLow
+key LeftMouseButton
+stunned WestRoofWelder
+shot IronImpact
+walk 18585 -435 24
+ground
+support WestRoofWelder
+face 19795 -435 518
+aimed WestForgeClip
+shot MagneticLock
+motionbegin OldStreetSpeed
+key SpaceBar
+wait .10
+key RightMouseButton
+mode 1
+wait .385
+shift
+ground
+landingrange 19640 20600 375 430
+wait 1.30
+landingrange 21700 22850 375 430
+motionend
+stamp LowLanding

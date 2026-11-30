@@ -1,0 +1,26 @@
+new
+wait .45
+walk 850 0
+shift
+walk 2450 0
+view 3 2
+wait 1.4
+measure CloudBridge
+wait 4.5
+endmeasure
+shift
+wait 1
+measure IronBridge
+wait 4.5
+endmeasure
+measure BridgeShifts
+wait .2
+shift
+wait .90
+shift
+wait .90
+shift
+wait .90
+shift
+wait .90
+endmeasure

@@ -1,0 +1,28 @@
+continue
+checkpoint StreetMouth
+has Awake
+has Grapple
+realm 1
+wait .6
+walk 17690 0
+walk 18130 460
+walk 18245 460
+wait .19
+face 18426 460 475
+shot OldStreetHigh
+key LeftMouseButton
+stunned WestBriars
+shot WindImpact
+walk 18495 460
+face 19780 490 903
+aimed WestEavesLamp
+motionbegin CloudAscent
+key RightMouseButton
+mode 2
+ground
+landingrange 19600 21650 760 810
+motionend
+stamp UpperLanding
+view -32 -12
+wait .035
+shot UpperGallery

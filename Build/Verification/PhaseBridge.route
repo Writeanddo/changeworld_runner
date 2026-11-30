@@ -1,0 +1,45 @@
+new
+ready
+wait 1.1
+shot Entry
+walk 850 0
+wait .2
+shift
+walk 2450 0
+wait 4.7
+view 3 2
+wait .25
+shot BridgeCloud
+stamp BridgeCloud
+shift
+wait .85
+shot BridgeIron
+stamp BridgeIron
+probe 0
+shot GemGround
+walk 3800 0
+wait .45
+probe 2
+shot GemLocked
+walk 4860 70
+wait .38
+jump
+wait .20
+probe 1
+shot GemAir
+wait .085
+shot GemAirLater
+ground
+wait 1
+key Escape
+screen 2
+shot PauseObjective
+key Down
+key Down
+key Enter
+screen 3 0.5
+shot Settings
+key Escape
+screen 2
+key Escape
+ready

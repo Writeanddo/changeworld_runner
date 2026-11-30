@@ -1,0 +1,47 @@
+new
+wait 1.2
+shot 01-Street
+walk 850 0
+wait 0.35
+has Awake
+face 1300 0 215
+shot 02-Wall
+shift
+wait 1
+walk 2580 0
+wait .5
+view 3 2
+shot 03-BridgeCloud
+shift
+wait .6
+shot 04-BridgeIron
+walk 3810 0
+wait .3
+probe 2
+reject
+walk 4910 75
+wait .3
+walk 6220 449
+wait .24
+face 6440 470 181
+pulse
+has SpiderCounter
+walk 7260 374
+walk 10050 260
+walk 12070 -30
+walk 12270 -201
+wait .25
+face 12483 -251 378
+use
+has BridgeIron
+wait 1.15
+shot 05-LookoutIron
+shift
+wait .3
+face 12483 -251 378
+use
+has BridgeCloud
+has BridgeBoth
+wait 1.15
+shot 05-Lookout
+waitsave

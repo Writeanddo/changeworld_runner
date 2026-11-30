@@ -1,0 +1,43 @@
+screen 0
+wait .75
+shot 00-Title
+key Enter
+ready
+wait .4
+walk 850 0
+key LeftShift
+walk 2530 0
+wait .2
+key LeftShift
+walk 5000 90
+key LeftShift
+walk 7200 380
+walk 8310 433
+key LeftShift
+walk 10300 253
+walk 11900 43
+walk 12270 -201
+wait .22
+face 12483 -251 378
+key E
+has BridgeIron
+key LeftShift
+wait .22
+face 12483 -251 378
+key E
+has BridgeBoth
+lacks SpiderCounter
+lacks PulseLearned
+walk 13800 0
+walk 16250 0
+has Grapple
+walk 18350 0
+key LeftShift
+wait .24
+face 19870 0 555
+key RightMouseButton
+wait 1.39
+walk 21200 0
+wait .46
+waitsave
+checkpoint CraneLanding

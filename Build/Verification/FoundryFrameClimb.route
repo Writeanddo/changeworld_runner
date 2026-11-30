@@ -1,0 +1,124 @@
+screen 0
+key Down
+key Enter
+ready
+wait .55
+checkpoint CanalMouth
+walk 40500 -30
+walk 41250 -300
+walk 42900 -230
+realm 0
+walk 43930 -320
+face 44140 -379 769
+key LeftMouseButton
+has CanalJammer
+walk 44700 -30
+faceactor PipeWelder
+key LeftMouseButton
+walk 45940 90 100
+walk 46750 250
+realm 1
+face 48250 290 1290
+key RightMouseButton
+untilx 48100
+realm 0
+face 49700 150 1245
+key RightMouseButton
+wait 1.35
+walk 51200 24
+walk 53800 0
+ground
+checkpoint RailLanding
+measure RailAndWind
+face 54130 0 1210
+key RightMouseButton
+untilx 56200
+key LeftShift
+untilx 59900
+key LeftShift
+mode 3
+untilx 62100
+key LeftShift
+untilx 66100
+key LeftShift
+mode 3
+untilx 69600
+endmeasure
+wait 1.0
+walk 71600 160
+ground
+view 6 35
+wait .40
+realm 1
+wait 1.32
+
+walk 73000 -90
+walk 74200 212
+walk 75625 220
+lacks CanalBoth
+walk 77900 220
+walk 78500 -510
+walk 78780 -470
+measure TowerRise
+walk 80300 -1100
+walk 81820 -470
+realm 0
+walk 82450 1050
+walk 82123 1866
+faceactor TowerHound
+key LeftMouseButton
+impulse TowerHound
+catch CatchIRON3
+walk 81820 2570 100
+ground
+halt
+walk 80300 3200 90
+realm 1
+walk 78780 2570
+walk 78150 1050
+walk 78458 310
+faceactor TowerLion
+key LeftMouseButton
+impulse TowerLion
+endmeasure
+catch CatchCLOUD7
+walk 78780 -470 100
+ground
+halt
+walk 80300 -1100
+realm 0
+walk 81820 -470
+walk 82450 1050
+walk 82125 1840
+faceactor TowerSpider
+key LeftMouseButton
+impulse TowerSpider
+catch CatchIRON11
+walk 81820 2570 100
+ground
+halt
+realm 1
+walk 80300 3200
+walk 78780 2570
+walk 78150 1050
+walk 78460 303
+faceactor TowerLizard
+key LeftMouseButton
+impulse TowerLizard
+catch CatchCLOUD15
+walk 78780 -470 100
+ground
+halt
+realm 0
+walk 80300 -1100
+walk 81820 -470
+realm 1
+walk 82450 1050
+walk 81820 2570
+walk 80300 1720
+walk 78900 1720
+ground
+wait .45
+checkpoint Terrace
+lacks CoreBoth
+waitsave

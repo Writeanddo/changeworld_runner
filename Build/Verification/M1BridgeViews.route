@@ -1,0 +1,193 @@
+screen 0
+key Enter
+ready
+renderstate
+view 3 2
+wait 1.00
+shot C1_Entry_Iron
+walk 865 0
+has Awake
+key LeftShift
+walk 1318 0 20
+halt
+wait .35
+probe 2
+view 5 -3
+stamp Locked
+shot C3_CuffLocked
+handdetail Cuff 52 -88 46 0
+wait .25
+shot C3_CuffLockedDetail
+backview
+walk 1667 0 28
+halt
+wait .32
+probe 1
+stamp Air
+shot C3_CuffAir
+handdetail Cuff 52 -88 46 0
+wait .25
+shot C3_CuffAirDetail
+backview
+walk 2434 0
+halt
+ground
+wait .8
+probe 0
+view 3 2
+stamp Ground
+shot C3_CuffGround
+handdetail Cuff 52 -88 46 0
+wait .25
+shot C3_CuffGroundDetail
+backview
+bookmark 2427 0 92 3 2 86
+wait 1.6
+stamp C2_Cloud
+shot C2_Bridge_Cloud
+realm 0
+shot C2_IronTransition
+wait 1.6
+stamp C2_Iron
+shot C2_Bridge_Iron
+realm 1
+shot C2_CloudTransition
+wait 1.05
+realm 0
+backview
+walk 2510 0
+view 3 -19
+wait .25
+shot C2_IronDeckNear
+walk 2640 0
+view 3 -19
+wait .25
+shot C2_IronDeckFar
+realm 1
+view 3 -19
+wait .45
+shot C2_CloudDeckNear
+walk 2770 0
+view 3 -19
+wait .25
+shot C2_CloudDeckFar
+viewat 2660 -68 113 2690 -42 51 48
+wait .45
+shot C3_FlagstoneGrain
+viewat 1805 1507 -390 1816 1654 -394 48
+wait .45
+shot C3_Heartwood
+viewat 7770 1510 -645 7785 1850 -735 43
+wait .45
+shot C3_KarstGrain
+backview
+viewat 2924 -129 214 3230 -260 399 54
+wait .55
+shot C3_Brackets
+backview
+viewat 3370 -65 335 3780 62 395 51
+wait .55
+shot C3_MapleSeal
+backview
+viewat 6490 458 957 11200 2600 2795 62
+wait .85
+shot C3_CloudBellGate
+viewat 3687 -566 -400 4825 1268 -390 76
+wait .60
+shot C3_SpillwayArch
+backview
+viewat 3520 -80 936 3720 67 265 65
+wait .4
+shot C2_CloudOverhead
+backview
+walk 3350 0
+realm 0
+walk 4750 80
+viewat 2689 -85 116 2720 -63 55 45
+wait .45
+shot C3_WetSteel
+viewat 4430 -470 251 4515 -271 171 43
+wait .7
+shot C3_SteelJoint
+backview
+viewat 4610 -90 865 4730 107 369 64
+wait .4
+shot C2_IronOverhead
+backview
+viewat 3030 -54 342 5700 -1360 562 77
+wait .80
+shot C3_FoldedMarketArcade
+viewat 5145 -417 640 5700 -1500 505 79
+wait .65
+shot C3_ArcadeInterior
+backview
+realm 1
+viewat 4750 88 235 7320 2087 498 60
+wait .65
+shot C3_FallsApproach
+viewat 7220 380 335 7320 2085 360 65
+wait .50
+shot C3_Falls
+backview
+realm 0
+walk 5690 177
+ground
+walk 6010 240
+faceactor NorthWelder
+wait .3
+shot C3_SpiderPlay
+portrait NorthWelder 420 36 17
+wait .55
+shot C3_WeldSpider
+backview
+walk 6215 266
+faceactor NorthWelder
+key LeftMouseButton
+impulse NorthWelder
+realm 1
+walk 7270 385 105
+walk 8640 422
+ground
+walk 9080 406
+faceactor SpringLizard
+wait .3
+shot C3_LizardPlay
+portrait SpringLizard 495 37 15
+wait .55
+shot C3_Lizard
+backview
+walk 9155 407
+faceactor SpringLizard
+key LeftMouseButton
+impulse SpringLizard
+realm 0
+walk 10100 282 115
+walk 10570 238
+realm 1
+walk 11440 94
+view 175 2
+wait .8
+shot C3_LookoutCloud
+realm 0
+view 175 2
+wait .8
+shot C3_LookoutIron
+viewat 9370 390 342 11730 -856 944 72
+wait .45
+shot C3_LookoutStructureIron
+realm 1
+wait .65
+shot C3_LookoutStructureCloud
+backview
+viewat 12465 -315 408 12722 -1210 -52 72
+wait .65
+shot B07_SpringWells
+wait 1.30
+shot B07_SpringNext
+realm 0
+wait .75
+shot B07_ThermalRotors
+wait 1.30
+shot B07_ThermalNext
+backview
+waitsave

@@ -1,0 +1,10 @@
+{
+    "FileVersion": 3, "EngineAssociation": "5.8", "Category": "Games",
+    "Modules": [{"Name":"RealmShift","Type":"Runtime","LoadingPhase":"Default"}],
+    "Plugins": [
+        {"Name":"Niagara","Enabled":true},
+        {"Name":"EnhancedInput","Enabled":true},
+        {"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]},
+        {"Name":"EditorScriptingUtilities","Enabled":true,"TargetAllowList":["Editor"]}
+    ]
+}

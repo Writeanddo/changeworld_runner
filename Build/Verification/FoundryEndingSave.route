@@ -1,0 +1,10 @@
+screen 0
+has Ending
+has ValveOpen
+lacks CoreBoth
+hands 0
+key Down
+key Down
+key Down
+exitbutton
+

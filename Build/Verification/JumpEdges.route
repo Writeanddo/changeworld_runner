@@ -1,0 +1,25 @@
+fixture 1 StreetMouth 0 Awake Shifted Grapple
+walk 18450 0
+view 0 0
+press W
+ledge
+wait .065
+key SpaceBar
+rising 290
+release W
+fixture 0 BridgeHead 0 Awake Shifted
+wait .35
+jump
+beforeland
+key SpaceBar
+wait .094
+rising 290
+fixture 0 RootFar 1 Awake Shifted
+wait .2
+walk 3890 0 13
+view 180 0
+wait .15
+jump
+mode 4
+wait .36
+stamp MantleExit

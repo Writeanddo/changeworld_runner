@@ -1,0 +1,111 @@
+new
+wait .4
+walk 850 0
+shift
+walk 2530 0
+wait .2
+shift
+walk 5000 90
+shift
+walk 7200 380
+walk 8310 433
+shift
+walk 10300 253
+walk 11900 43
+walk 12270 -201
+wait .22
+face 12483 -251 378
+use
+has BridgeIron
+shift
+wait .22
+face 12483 -251 378
+use
+has BridgeBoth
+lacks SpiderCounter
+lacks PulseLearned
+walk 13800 0
+walk 16250 0
+has Grapple
+walk 18350 0
+shift
+wait .24
+face 19870 0 555
+hook
+wait 1.39
+walk 21200 0
+walk 22380 460
+shift
+wait .24
+face 23950 620 855
+hook
+wait 1.7
+walk 25200 605
+walk 26900 -220
+walk 26500 -2780 46
+realm 1
+walk 24800 -4980 46
+walk 23600 -7300 46
+realm 0
+walk 25400 -8800 46
+walk 27800 -8180 46
+walk 29100 -6640 46
+realm 1
+walk 29700 -4020 46
+walk 28400 -2300 46
+realm 0
+walk 28600 -430 46
+walk 30200 109
+walk 30360 150
+walk 29550 2350 46
+realm 0
+walk 29050 4760 46
+walk 29700 7200 46
+walk 30800 9110 46
+realm 1
+walk 33000 9910 46
+walk 35400 8350 46
+realm 0
+walk 35500 5860 46
+walk 33650 3270 46
+walk 32140 400 46
+walk 33835 -105
+realm 0
+wait .2
+face 34055 -150 558
+use
+lacks ValveLock
+lacks PulseLearned
+shot 06-ValveLesson
+pulse
+has ValveLock
+has PulseLearned
+retry
+realm 0
+has ValveLock
+face 34055 -150 558
+use
+has ValveOpen
+waitsave
+title
+continue
+has ValveOpen
+checkpoint ValveLanding
+wait .85
+realm 1
+wait 1.95
+walk 35700 0
+walk 36900 0
+walk 37780 -166
+wait .22
+face 37995 -245 632
+use
+has CivicCloud
+shift
+wait .15
+face 37995 -245 632
+use
+has CivicBoth
+walk 39690 0
+wait .4
+waitsave

@@ -1,0 +1,60 @@
+"""Finish specifications shared by the authored bridge meshes and the engine materials."""
+
+# sRGB tint, scan, pigment modulation, roughness, metal, normal strength, emission, transmission
+finishes = {
+    "SatinNickel":    ("ADB0C3", "Metal032", .22, .275, .91, .15, 0, 0),
+    "GravityAlloy":   ("43516B", "Metal032", .34, .34, .82, .24, 0, 0),
+    "WarmTitanium":   ("A58072", "Metal032", .27, .32, .84, .18, 0, 0),
+    "RunnerGraphite": ("36323F", "metal_plate", .30, .69, .18, .43, 0, 0),
+    "RubberSeal":     ("201D2A", None, 0, .74, .01, 0, 0, 0),
+    "DichroicGlass":  ("9DBDC8", None, 0, .085, .01, 0, 0, .99),
+    "GlassAqua":      ("58C6CF", None, 0, .20, .24, 0, .53, .10),
+    "GlassViolet":    ("AF76C4", None, 0, .22, .32, 0, .42, .09),
+    "FootfallOptic":  ("77F0FC", None, 0, .19, .13, 0, 3.2, .06),
+    "CloudLimestone": ("BAA58F", "sandstone_cracks", .84, .78, 0, .72, 0, 0),
+    "BlueFlag":       ("ABA3A7", "marble_rock_02", .97, .70, 0, .46, 0, 0),
+    "PaleCut":        ("C7B29A", "sandstone_cracks", .75, .74, 0, .62, 0, 0),
+    "OldMortar":      ("746359", "rock_face_03", .58, .90, 0, .53, 0, 0),
+    "CinnabarSilk":   ("9F3741", None, 0, .61, 0, 0, 0, 0),
+    "ThreadGold":     ("C18A55", "metal_plate", .16, .40, .59, .14, 0, 0),
+    "SpringJade":     ("8BC6A0", None, 0, .29, .085, 0, .15, .17),
+    "KarstStratum":   ("827C88", "rock_face_03", .74, .87, 0, .79, 0, 0),
+    "MapleHeartwood": ("724A43", "wood_planks_dirt", .72, .66, 0, .57, 0, 0),
+    "WarmChamber":    ("FFAA65", None, 0, .32, .12, 0, 2.2, 0),
+    "ChamberLantern": ("F5AC75", None, 0, .42, .05, 0, 1.15, 0),
+    "WindowPaper":    ("D9BB8F", None, 0, .86, 0, 0, .16, 0),
+    "InductionViolet":("B864B2", None, 0, .43, .09, 0, .78, 0),
+    "NightLaminated": ("293953","Metal032",.31,.205,.74,.13,.06,0),
+    "NightAmber":     ("BC805D",None,0,.26,.35,0,.86,0),
+    "NightAmethyst":  ("8C5A92",None,0,.24,.37,0,.48,0),
+    "NightIce":       ("5C99AA",None,0,.21,.39,0,.63,0),
+    "AmberGlass":     ("BE7348", None, 0, .26, .26, 0, .54, .08),
+    "VioletAlloy":    ("504056","Metal032", .32, .30, .81, .22, 0, 0),
+    "TransitPrism":   ("80598C", None, 0, .15, .45, 0, .53, .25),
+    "GateViolet":     ("71557D", "Metal032", .43, .275, .87, .23, 0, 0),
+    "GateIridescent": ("A877B2", "Metal032", .29, .20, .78, .15, .105, .04),
+    "RotorCopper":    ("99624A", "Metal032", .42, .27, .88, .26, 0, 0),
+    "NoticeAmber":    ("FFAC69", None, 0, .24, .0, 0, 2.4, .20),
+    "ProjectorRay":   ("FFAC80", None, 0, .36, .0, 0, .96, .90),
+    "ThermalPulse":   ("FF8B45", None, 0, .28, .18, 0, 2.7, .05),
+    "TransitMagenta": ("CA4B96", None, 0, .28, .21, 0, 1.8, 0),
+    "TeaLacquer":     ("663F43", "wood_planks_dirt", .63, .49, .04, .32, 0, 0),
+    "JadeRoofTile":   ("697B7C", "rock_face_03", .44, .40, .055, .18, 0, 0),
+    "UmberEaves":     ("664E50", "wood_planks_dirt", .60, .70, 0, .38, 0, 0),
+    "CliffChalk":     ("A49A97", "rock_face_03", .83, .85, 0, .72, 0, 0),
+    "MineralSpring":  ("93CDCE", None, 0, .18, .02, 0, .10, .72),
+    "SpringSpume":    ("D0F1EB", None, 0, .39, 0, 0, .63, .18),
+    "AncientJade":    ("A7C7A7", "marble_rock_02", .61, .48, .02, .30, .08, .14),
+    "MapleCarmine":   ("9D332A", None, 0, .75, 0, 0, .025, 0),
+    "MapleVermilion": ("C45536", None, 0, .72, 0, 0, .035, 0),
+    "MapleSun":       ("D97D4E", None, 0, .73, 0, 0, .04, 0),
+    "PineShade":      ("314A48", None, 0, .81, 0, 0, .035, 0),
+    "PineNeedles":    ("55736A", None, 0, .73, 0, 0, .035, 0),
+    "PineTips":       ("748D73", None, 0, .72, 0, 0, .038, 0),
+}
+
+
+def linear_rgb(code):
+    def linear(v):
+        return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    return [linear(int(code[i:i + 2], 16) / 255) for i in (0, 2, 4)]

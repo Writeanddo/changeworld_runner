@@ -1,0 +1,24 @@
+continue
+checkpoint StreetMouth
+has Awake
+has Grapple
+realm 1
+wait .6
+walk 17690 0
+walk 18130 460
+walk 18245 460
+wait .19
+face 18426 460 475
+key LeftMouseButton
+stunned WestBriars
+walk 18495 460
+face 19780 490 903
+aimed WestEavesLamp
+motionbegin SilkRelease
+key RightMouseButton
+mode 2
+wait .10
+key SpaceBar
+mode 0
+wait .18
+motionend

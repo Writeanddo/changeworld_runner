@@ -1,0 +1,47 @@
+screen 0
+key Down
+key Enter
+ready
+wait .6
+walk 40850 0
+walk 39900 -2440 46
+walk 39500 -5020 46
+realm 1
+walk 40100 -7640 46
+walk 42000 -9380 46
+realm 0
+walk 44300 -8820 46
+walk 45200 -6120 46
+realm 1
+walk 44500 -3900 46
+walk 43200 -2160 46
+walk 42850 -230 46
+realm 0
+walk 43930 -320
+wait .22
+face 44140 -379 769
+reject
+key LeftMouseButton
+has CanalJammer
+walk 46680 225
+wait .2
+key LeftShift
+face 48250 290 1290
+key RightMouseButton
+untilx 48100
+key LeftShift
+face 49700 150 1245
+key RightMouseButton
+wait 1.38
+walk 51200 24
+walk 53580 0
+walk 53800 0
+wait .4
+face 54130 0 1210
+key RightMouseButton
+untilx 55950
+key SpaceBar
+wait 3.2
+at 53800 0 1114 390
+checkpoint RailLanding
+waitsave
