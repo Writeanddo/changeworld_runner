@@ -1,0 +1,91 @@
+new
+ready
+motionbegin P1GGrappleFeel
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 0 0
+untilx 3650
+key C
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+pressatx 5080 LeftShift
+release LeftShift
+untilmode 6
+rider EastEaves
+untilx 6240
+ground
+checkpoint RootFar
+has Grapple
+lacks PulseReady
+walk 6485 0
+ground
+halt
+realm 0
+view 175 0
+wait .45
+mixbegin
+shoton PullBite P1G-Iron .095 SpanHoist
+shoton PullBite P1G-Silk .10 BellOnChain
+shoton PullBite P1G-Home .075 HomeBell
+bufferhook SpanHoist
+arrival 7950 0 505
+key LeftShift
+catch BellOnChain
+arrival 9275 0 720
+has PulseReady
+key LeftShift
+view 0 0
+press W
+untilx 9900
+faceactor NorthWelder
+key LeftMouseButton
+groundcounter NorthWelder
+view 0 0
+untilx 10835
+key LeftShift
+untilx 11100
+faceactor SpringLizard
+key LeftMouseButton
+groundcounter SpringLizard
+view 0 0
+untilx 12350
+checkpoint IntakePost
+key LeftShift
+untilx 12450
+catch IntakeRail
+release W
+untilx 13965
+key LeftShift
+ground
+landingrange 14200 14970 970 981
+view 0 0
+press W
+untilx 14775
+key C
+untilx 15045
+catch HomeBell
+release W
+arrival 15650 0 1210
+has ReachedOldStreet
+wait .48
+mixend P1GGrappleMix
+motionend
+waitsave

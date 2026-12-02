@@ -1,18 +1,8 @@
 continue
 wait .6
-walk 40850 0
-walk 39900 -2440 46
-walk 39500 -5020 46
-realm 1
-walk 40100 -7640 46
-walk 42000 -9380 46
-realm 0
-walk 44300 -8820 46
-walk 45200 -6120 46
-realm 1
-walk 44500 -3900 46
-walk 43200 -2160 46
-walk 42850 -230 46
+walk 40500 -30
+walk 41250 -300
+walk 42900 -230
 realm 0
 walk 43930 -320
 wait .22
@@ -20,6 +10,10 @@ face 44140 -379 769
 reject
 pulse
 has CanalJammer
+walk 44700 -30
+faceactor PipeWelder
+key LeftMouseButton
+walk 45940 90 100
 walk 46680 225
 wait .2
 shift
@@ -48,23 +42,11 @@ shift
 mode 3
 untilx 69600
 wait 1
-walk 71600 0
-walk 71200 2510 46
-realm 1
-walk 69900 4960 46
-walk 70200 7900 46
+walk 71600 160
+ground
+walk 73000 -90
+walk 73635 -110
 realm 0
-walk 72000 9430 46
-walk 74300 8400 46
-realm 1
-walk 75400 6200 46
-walk 74500 4370 46
-realm 0
-walk 73800 2360 46
-realm 0
-walk 73780 1980
-walk 74030 360
-walk 73700 80
 wait .25
 face 73893 -12 2710
 use
@@ -74,6 +56,7 @@ wait .18
 face 73893 -12 2710
 use
 has CanalCloud
+walk 74200 212
 walk 75600 220
 walk 77900 220
 walk 78500 -510

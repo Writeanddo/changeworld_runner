@@ -1,0 +1,19 @@
+new
+ready
+motionbegin P1GFallRecovery
+include BridgeHeadApproach
+view 6 0
+untilx 3645
+press C
+untilx 4440
+recover safe
+view 6 0
+press W
+untilx 4520
+blocksafe
+recover checkpoint
+menuretry
+boundretry killz
+boundretry horizontal
+motionend
+waitsave

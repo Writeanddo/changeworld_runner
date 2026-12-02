@@ -4,7 +4,7 @@ from citykit import IRON, CLOUD,hero_mesh
 from bridgehead_layout import market_site,gate_site
 
 
-def deck(c,a,b,w,rails,gap,sides=(IRON,CLOUD),open_start=(),open_end=()):
+def deck(c,a,b,w,rails,gap,sides=(IRON,CLOUD),open_start=(),open_end=(),rail_inset=12.4,rail_sides=(-1,1)):
     dx,dy,dz=(b[i]-a[i] for i in range(3))
     run=math.hypot(dx,dy)
     yaw=math.degrees(math.atan2(dy,dx))
@@ -26,8 +26,8 @@ def deck(c,a,b,w,rails,gap,sides=(IRON,CLOUD),open_start=(),open_end=()):
                 piece=("CloudFlagging","CloudFlaggingTurn","CloudFlaggingRepair")[(int(a[0]//255)+j)%3]
             c.part(side,piece,None,pt(t),(length/count/255,w/450,1),
                    (yaw+180,-pitch,0) if flip else (yaw,pitch,0))
-        for sign in [-1,1]:
-            y=sign*(w/2-12.4)
+        for sign in rail_sides:
+            y=sign*(w/2-rail_inset)
             if not rails:continue
             count=max(1,round(length/220))
             for i in range(count):
@@ -36,8 +36,9 @@ def deck(c,a,b,w,rails,gap,sides=(IRON,CLOUD),open_start=(),open_end=()):
                 if gap and sign<0 and gap[0]<pt(middle)[0]<gap[1]:continue
                 rail=("GravityBalustrade" if side==IRON else "CloudBalustrade" if
                       i==0 and (side in open_start or side in open_end or int(a[0])%3==0) else "CloudBalustradeQuiet")
+                faces_forward = (sign < 0) != (rail == "CloudBalustrade")
                 c.part(side,rail,None,
-                       pt(middle,y),(length/count/220,1,1), (yaw,pitch,0) if sign<0 else (yaw+180,-pitch,0))
+                       pt(middle,y),(length/count/220,1,1), (yaw,pitch,0) if faces_forward else (yaw+180,-pitch,0))
         if side==CLOUD and run>=350:
             arches=max(1,round(length/754))
             half=length/(2*arches)
@@ -59,6 +60,6 @@ def vista(c):
         placement=json.loads((source/(city+"_placement.json")).read_text(encoding="utf-8"))
         for mesh,origin in placement.items():
             crown=mesh in ("GravityBellCrown","CloudBellCrown")
-            c.part(realm,mesh,None,origin,until="Grapple" if crown else "")
-    for side,name,site,until in ((IRON,"FoldedMarketArcade",market_site,""),(CLOUD,"CloudBellGate",gate_site,"Grapple")):
+            c.part(realm,mesh,None,origin,until="ReachedOldStreet" if crown else "")
+    for side,name,site,until in ((IRON,"FoldedMarketArcade",market_site,""),(CLOUD,"CloudBellGate",gate_site,"ReachedOldStreet")):
         c.part(side,hero_mesh(name),None,tuple(n*100 for n in site[:3]),r=(site[3],0,0),until=until)

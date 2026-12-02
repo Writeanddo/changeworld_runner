@@ -1,0 +1,187 @@
+new
+ready
+walk 1130 0 9
+wait .25
+realm 0
+viewat -110 -415 462 1280 0 265 75
+wait .8
+shot P1R_11_Iron
+viewat 1490 -990 590 2315 0 64 73
+wait .8
+shot P1R_11_Gap
+backview
+realm 1
+viewat 1240 -210 249 2200 0 132 72
+wait .8
+shot P1R_11_Cloud
+backview
+realm 0
+view 0 0
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+release W
+wait .24
+realm 0
+viewat 3230 175 395 4260 -100 280 67
+wait .8
+shot P1R_12_Iron
+viewat 3950 465 598 4720 -225 245 75
+wait .8
+shot P1R_12_Wall
+backview
+realm 1
+viewat 4780 -425 470 5510 216 235 65
+wait .8
+shot P1R_12_Cloud
+backview
+realm 1
+view 0 0
+press W
+has SlideWall
+lacks Grapple
+key LeftShift
+view -8 0
+untilx 3575
+press C
+untilmode 5
+untilx 3915
+release C
+view -19 0
+untilx 4110
+key SpaceBar
+untilmode 6
+rider WestInduction
+view 0 0
+untilx 4750
+view 32 0
+untilx 4860
+key SpaceBar
+key LeftShift
+untilmode 6
+rider EastEaves
+view 0 0
+untilx 5920
+untilmode 4
+untilmode 0
+untilx 6220
+has Grapple
+lacks PulseReady
+walk 6440 0
+ground
+wait .25
+realm 0
+viewat 6370 336 589 7890 0 465 70
+wait .8
+shot P1R_13_Iron
+backview
+realm 1
+viewat 7550 -385 780 8780 50 760 66
+wait .8
+shot P1R_13_Cloud
+backview
+realm 1
+view 0 0
+realm 0
+view 0 5
+press W
+catch SpanHoist
+release W
+arrival 7950 0 505
+key LeftShift
+catch BellOnChain
+arrival 9275 0 720
+realm 0
+viewat 9620 -180 895 10520 25 800 66
+wait .8
+shot P1R_14_Iron
+backview
+realm 1
+viewat 10880 -238 912 11625 12 714 65
+wait .8
+shot P1R_14_Cloud
+backview
+realm 1
+view 0 0
+has PulseReady
+key LeftShift
+view 0 0
+press W
+untilx 9900
+faceactor NorthWelder
+key LeftMouseButton
+groundcounter NorthWelder
+view 0 0
+untilx 10835
+key LeftShift
+untilx 11100
+faceactor SpringLizard
+key LeftMouseButton
+groundcounter SpringLizard
+view 0 0
+untilx 12350
+checkpoint IntakePost
+release W
+wait .23
+realm 0
+viewat 13380 1230 1040 13452 605 350 76
+wait .8
+shot P1R_15_Iron
+viewat 12660 -105 1230 13600 640 618 80
+wait .7
+shot P1R_15_Rail
+backview
+realm 1
+viewat 13680 -455 1190 14620 210 928 72
+wait .8
+shot P1R_15_Cloud
+backview
+realm 1
+view 0 0
+press W
+key LeftShift
+untilx 12450
+catch IntakeRail
+release W
+untilx 13330
+flowshot P1R_15_RidePOV
+untilx 13965
+key LeftShift
+ground
+landingrange 14200 14970 970 981
+walk 14510 -45
+wait .22
+faceactor BridgeCloud
+key E
+has BridgeCloud
+wait .65
+realm 0
+faceactor BridgeIron
+key E
+has BridgeBoth
+wait .7
+realm 1
+walk 14530 210
+view 0 0
+press W
+untilx 14680
+press C
+untilmode 5
+untilx 15045
+catch HomeBell
+release C
+release W
+arrival 15650 0 1210
+has ReachedOldStreet
+waitsave

@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "RenderCommandFence.h"
 #include "RealmSave.h"
 #include "RealmGame.generated.h"
 
@@ -31,13 +32,14 @@ public:
     void Register(ARealmNode* Node);
     void StartJourney(bool Resume);
     void OpenScreen(ERealmScreen Next);
+    bool IsGameplayImeDetached(uint32& Layout) const;
     void Choose(int32 Index);
     void PauseKey();
     void Respawn();
     void Checkpoint(ARealmNode* Node);
     void NewChapter(int32 Index);
     void Save();
-    void Sound(FName Clip,const FVector* Location=nullptr,float Gain=1);
+    bool Sound(FName Clip,const FVector* Location=nullptr,float Gain=1,float Pitch=1);
     void Say(FString Words,float Seconds=5);
     void Arrive(ARealmNode* Node);
     void EndJourney();
@@ -59,8 +61,10 @@ public:
     UPROPERTY() TObjectPtr<URealmOverlay> Overlay;
     UPROPERTY() TArray<TObjectPtr<ARealmBatch>> Batches;
     UPROPERTY() TArray<TObjectPtr<ARealmNode>> Nodes;
+    TWeakObjectPtr<ARealmNode> BridgeLeadWall;
     UPROPERTY() TMap<FName,TObjectPtr<USoundBase>> Clips;
     UPROPERTY() TObjectPtr<UAudioComponent> Ambience[2];
+    UPROPERTY() TObjectPtr<UAudioComponent> Rush;
     UPROPERTY() TObjectPtr<ADirectionalLight> Sun;
     UPROPERTY() TObjectPtr<ASkyLight> Sky;
     UPROPERTY() TObjectPtr<AExponentialHeightFog> Fog;
@@ -80,6 +84,15 @@ public:
     int32 SaveSlot=-1, PendingSlot=-1;
     int64 LastSerial=0;
 private:
+    void BeginBridgeFramePacing();
+    void EndBridgeFramePacing();
+    double FramePaceUntil=-1;
+    float PreviousFrameLimit=0;
+    void SetGameplayIme(bool Playing);
+    void* ImeWindow=nullptr;
+    void* PreviousImeContext=nullptr;
+    FRenderCommandFence EntryViewFence;
+    bool bEntryViewSubmitted=false;
     void ReadSaves();
     void FinishEntry();
     void FlushForExit();

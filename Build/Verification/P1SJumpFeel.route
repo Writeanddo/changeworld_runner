@@ -1,0 +1,26 @@
+new
+ready
+ground
+view 0 0
+wait .35
+motionbegin P1SJumpFeel
+wait .1
+press SpaceBar
+wait .013
+flowshot P1S_HeldJump
+ground
+flowshot P1S_Land
+release SpaceBar
+wait .28
+key SpaceBar
+ground
+wait .28
+press W
+untilx 410
+press SpaceBar
+ground
+release SpaceBar
+release W
+wait .25
+motionend
+waitsave

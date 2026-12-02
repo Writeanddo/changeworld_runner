@@ -1,0 +1,21 @@
+continue
+ready
+ground
+checkpoint BridgeHead
+has SlideWall
+motionbegin P1W2NativeIme
+imecheck
+untilmode 5
+untilx 3360
+imecheck
+untilmode 0
+stamp NativeCtrl
+untilmode 5
+stamp ReleaseCtrl
+untilmode 0
+stamp NativeThumb
+untilmode 5
+stamp ReleaseThumb
+untilmode 0
+motionend
+waitsave

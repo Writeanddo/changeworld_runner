@@ -1,0 +1,14 @@
+new
+ready
+shoton Footstep P1S_Run .025
+shoton Shift P1S_Twist .025
+shoton Slide P1S_Slide .16
+shoton WallContact P1S_IronWall .035 WestInduction
+shoton WallStep P1S_WoodWall 0 EastEaves
+shoton PullStart P1S_Hook .035 SpanHoist
+shoton GroundCounter P1S_Palm .030
+shoton LandHeavy P1S_HeavyLand .035
+mixbegin
+include NorthBridgeCrossing
+mixend
+waitsave

@@ -1,0 +1,20 @@
+continue
+ready
+checkpoint StreetMouth
+realm 0
+view 0 -3
+press W
+untilx 17960
+catch CraneClip
+release W
+ground
+wait .3
+faceactor CraneClip
+motionbegin P1GCloseCatch
+press W
+catch CraneClip
+heldarrest CraneClip
+wait .16
+release W
+motionend
+waitsave

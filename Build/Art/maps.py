@@ -64,7 +64,7 @@ if "all" in chosen or "City" in chosen:
         m=material(name);m.set_editor_property("two_sided",True);u.MaterialEditingLibrary.recompile_material(m);lib.save_loaded_asset(m)
         c.part(side,"Sphere",name,(38000,0,0),(3900,3900,3900))
     # The keep and bell share one foundation and silhouette across both histories.
-    c.appears_after="Grapple"  # The street chapter supplies the distant paired crown.
+    c.appears_after="ReachedOldStreet"  # The street chapter supplies the distant paired crown.
     for side in [IRON,CLOUD]:
         c.part(side,"Pavilion" if side==CLOUD else "WorksTower",None,(80300,1050,0),(8,8,8))
         for j in [-1,1]:

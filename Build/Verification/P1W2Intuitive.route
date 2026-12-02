@@ -1,0 +1,108 @@
+new
+ready
+imecheck
+motionbegin P1W2Standing
+include BridgeHeadApproach
+view 0 0
+untilx 3660
+wait .40
+gateblocked 3760
+release W
+wait .12
+press C
+wait .20
+press W
+untilx 3920
+release C
+untilmode 0
+release W
+motionend
+waitsave
+title
+new
+ready
+imecheck
+motionbegin P1W2Braking
+include BridgeHeadApproach
+view 0 0
+shoton Slide P1W2_Slide 0
+pressatx 3680 C
+wait .18
+release C
+untilmode 0
+stamp GateStand
+pressatx 4250 C
+slidebrakestop
+release C
+wait .2
+motionend
+waitsave
+title
+new
+ready
+imecheck
+motionbegin P1W2Relay
+shoton WallRun P1W2_WestPOV .46 WestInduction
+include BridgeHeadApproach
+view 0 0
+untilx 3650
+key C
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+press D
+wait .40
+rider WestInduction
+release D
+pressatx 5080 LeftShift
+release LeftShift
+untilmode 6
+rider EastEaves
+untilx 5360
+flowshot P1W2_EavesPOV
+untilx 6250
+ground
+checkpoint RootFar
+release W
+halt
+realm 0
+viewat 4950 1120 2330 5150 -30 185 82
+wait .7
+flowshot P1W2_OverviewIron
+backview
+realm 1
+viewat 4950 1120 2330 5150 -30 185 82
+wait .7
+flowshot P1W2_OverviewCloud
+backview
+motionend
+waitsave
+title
+new
+ready
+imecheck
+motionbegin P1W2EarlyKick
+include BridgeHeadApproach
+view -5 0
+untilx 3650
+key C
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+pressatx 4960 LeftShift
+release LeftShift
+untilmode 6
+rider EastEaves
+view 0 0
+untilx 5670
+key SpaceBar
+untilx 6240
+ground
+checkpoint RootFar
+release W
+motionend
+waitsave

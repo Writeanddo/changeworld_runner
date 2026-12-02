@@ -35,7 +35,9 @@ def startmap(name):
             if a.get_actor_label().startswith("RS_") and a.get_path_name().startswith(path+"."+name+":PersistentLevel."):ed.destroy_actor(a)
     elif not levels.new_level(path):raise RuntimeError("Cannot create "+path)
 class City:
-    def __init__(self,appears_after=""):self.items=defaultdict(list);self.n=0;self.appears_after=appears_after
+    def __init__(self,appears_after=""):
+        self.items=defaultdict(list);self.n=0;self.appears_after=appears_after
+        self.vista_batches=set()
     def part(self,side,mesh,mat,p,s=(1,1,1),r=(0,0,0),solid=False,after="",until=""):
         self.items[(side,mesh,mat,solid,after or self.appears_after,until)].append(transform(p,s,r))
     def box(self,side,mat,p,size,r=(0,0,0),solid=False,after="",until=""):
@@ -75,6 +77,7 @@ class City:
             if after:a.set_editor_property("appears_after",after)
             if until:a.set_editor_property("disappears_after",until)
             comp=a.pieces;comp.set_static_mesh(shape(mesh));comp.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+            if (side,mesh,mat,solid,after,until) in self.vista_batches:a.tags=["BridgeVista"]
             if mesh=="SteelDeck":a.set_editor_property("tags",["WetDeck"])
             if mat=="Shell":a.set_editor_property("tags",["ProbeShell"])
             elif mat:
@@ -143,7 +146,7 @@ class City:
                 self.rod(CLOUD,"Water",(cx+r*.55,cy,peak-15),(cx+r*.66,cy,peak-910),13)
                 if i%2==0:self.part(CLOUD,"Pavilion",None,(cx,cy,peak-40),(.97,.97,.97),(rng.randrange(-25,25),0,0))
                 self.part(CLOUD,"Maple",None,(cx+r*.36,cy,peak+3),(1.5,1.5,1.5),(rng.randrange(360),0,0))
-    def guide(self,points,chapter):
+    def guide(self,points,chapter,targets=None):
         # Segment destinations bend the visible path. A resonance pulse points through to its next actual encounter.
         milestones=[
             [(1,"WakeStone"),(4,"RootFar"),(6,"NorthWelder"),(9,"SpringLizard"),(14,"IntoOldStreet")],
@@ -155,7 +158,9 @@ class City:
             n=spawn(u.RealmNode,a);n.set_actor_label(f"RS_Flow_{chapter}_{i:02}")
             n.set_editor_property("kind",u.RealmKind.GUIDE);n.set_editor_property("side",u.RealmSide.SHARED)
             n.set_editor_property("chapter",chapter);n.set_editor_property("destination",V(*delta))
-            if chapter==0:
+            if targets:
+                key=targets[i]
+            elif chapter==0:
                 key=next(key for station,key in ((1060,"WakeStone"),(4650,"RootFar"),(6420,"NorthWelder"),
                          (9360,"SpringLizard"),(16100,"IntoOldStreet")) if b[0]<=station)
             else:

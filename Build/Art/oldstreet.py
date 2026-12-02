@@ -33,7 +33,7 @@ def build(c):
         c.road(a,b,w,sides,rails,("steel","wood"))
     def landing(x,y,z,span,w=690):
         street((x-span/2,y,z),(x+span/2,y,z),w)
-    street((15700,0,240),(17100,0,268),820)
+    street((16000,0,1120),(17100,0,268),820)
     street((17100,0,268),(17820,0,235),660,(CLOUD,))
     street((17100,0,268),(17820,0,312),610,(IRON,))
     street((17820,0,275),(18600,0,240),610)
@@ -177,7 +177,7 @@ def build(c):
         c.box(side,"Plate" if side==IRON else "Slate",(38070,-245,620),(74,225,250),solid=True)
         c.sign(side,sign,(38030,-245,640),228,114)
         c.node("Evidence",side,key,(37995,-245,632),(330,250,170),chapter=1,label="读市政回廊铭刻",words=words)
-    for key,p in [("StreetMouth",(16120,0,333)),("CraneLanding",(20100,0,393)),("RoofLanding",(24300,620,693)),("ValveLanding",(33760,0,524)),("BranchLanding",(36730,0,540))]:c.stop(key,p,1)
+    for key,p in [("StreetMouth",(16120,0,1120)),("CraneLanding",(20100,0,393)),("RoofLanding",(24300,620,693)),("ValveLanding",(33760,0,524)),("BranchLanding",(36730,0,540))]:c.stop(key,p,1)
 
     c.node("Threshold",SHARED,"IntoWaterworks",(39320,0,580),(195,490,190),chapter=2)
 

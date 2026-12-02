@@ -39,7 +39,7 @@ karst_sites=[
 city_towers=[
     ("West induction exchange",74,-39,13,12,-34,91,.64,7),
     ("North relay lens",116,-35,15,12,-40,132,-.58,12),
-    ("Crescent archive",154,-13,9,14,-36,165,.47,-9),
+    ("Crescent archive",154,-21,9,14,-36,165,.47,-9),
     ("Split antenna court",187,10,12,11,-35,184,-.65,8),
     ("East magnetic switchyard",99,50,15,13,-36,89,.66,-10),
     ("East signal chamber",148,59,15,14,-40,136,-.62,12),
@@ -50,7 +50,7 @@ city_towers=[
 fog_banks=[(51,-7,-14,21),(79,22,-10,24),(96,-24,-4,23),(124,13,-8,29),
            (148,-25,2,32),(164,43,-1,33),(193,10,7,38),(220,-25,12,43)]
 
-market_site=(57.,-13.6,-6.38,-22.)
+market_site=(57.,-16.4,-6.38,-22.)
 gate_site=(112.,26.,13.8,16.5)
 
 pathwork_display={"GravityBalustrade":(-5,3,0),"GravityTread":(0,3,0),"GravityLanding":(5,3,0),

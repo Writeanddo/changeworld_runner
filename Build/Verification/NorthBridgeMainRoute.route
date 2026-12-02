@@ -1,0 +1,8 @@
+new
+ready
+motionbegin NorthBridgeMainRoute
+measure NorthBridgeMainRoute
+include NorthBridgeCrossing
+endmeasure
+motionend
+waitsave

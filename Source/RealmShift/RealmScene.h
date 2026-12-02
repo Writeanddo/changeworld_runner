@@ -21,7 +21,7 @@ UENUM(BlueprintType)
 enum class ERealmKind : uint8
 {
     Checkpoint, Awakening, Evidence, Anchor, Rail, Wind, Valve, TreeBridge,
-    Jammer, Spider, Hound, Lizard, Lion, Thorns, Threshold, Echo, Rift, Finale, Guide, Beacon, ThermalWell
+    Jammer, Spider, Hound, Lizard, Lion, Thorns, Threshold, Echo, Rift, Finale, Guide, Beacon, ThermalWell, RunWall
 };
 enum class EStrike : uint8 { Idle, Windup, Strike, Recovery, Stunned };
 
@@ -110,8 +110,12 @@ public:
     UPROPERTY() TObjectPtr<UNiagaraComponent> Flow;
     UPROPERTY() TObjectPtr<UNiagaraComponent> Leaves;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FlowInk;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FieldInk;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 private:
+    UPROPERTY(Transient) TArray<TObjectPtr<UNiagaraComponent>> WallOutline;
+    UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> WallInk;
+    void ShowWallOutline(bool Show);
     void SetPhase(EStrike Next,float Seconds);
     void PoseThreat(float Charge,float Stun);
     void ThreatStep(float RealDt,float LocalDt,ARealmWalker* Walker);

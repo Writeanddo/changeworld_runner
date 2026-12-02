@@ -389,7 +389,7 @@ def overpass_maple():
 
 def spillway_arch():
     group("CloudSpillwayArch",(48,10,-3));g=Sections()
-    a=Vector((39.2,21.8,0));b=Vector((57.3,3.56,0));axis=b-a
+    a=Vector((39.2,21.8,0));b=Vector((57.3,8.4,0));axis=b-a
     normal=Vector((-axis.y,axis.x,0)).normalized()
     def P(t,side,h):return a+axis*t+normal*(side+.32*sin(pi*t))+d.up*h
     def level(t):return -1.30+3.50*t+.72*sin(pi*t)

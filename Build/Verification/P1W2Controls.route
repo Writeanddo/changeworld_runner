@@ -1,0 +1,159 @@
+new
+ready
+motionbegin P1W2AirQueue
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 2900
+ground
+pressatx 2950 SpaceBar
+untilx 3070
+air
+has SlideWall
+release SpaceBar
+press LeftControl
+release LeftControl
+untilmode 5
+stamp QueuedLanding
+untilmode 0
+release W
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2LateRelay
+include BridgeHeadApproach
+view 0 0
+untilx 3650
+key C
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+press D
+release W
+wait .16
+rider WestInduction
+press W
+release D
+pressatx 5250 LeftShift
+release LeftShift
+untilmode 6
+rider EastEaves
+untilx 6230
+ground
+checkpoint RootFar
+release W
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2CoyoteKick
+include BridgeHeadApproach
+view 0 0
+untilx 3650
+key LeftControl
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+untilx 5220
+air
+pressatx 5375 SpaceBar
+release SpaceBar
+wait .10
+release W
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2UnderGate
+include BridgeHeadApproach
+view 0 0
+untilx 3660
+wait .4
+gateblocked 3760
+press ThumbMouseButton
+untilx 3730
+release W
+press S
+wait .18
+release S
+release ThumbMouseButton
+untilmode 5
+stamp LowHeadroomStop
+press W
+untilx 3940
+untilmode 0
+release W
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2WallIdle
+include BridgeHeadApproach
+view 0 0
+untilx 3650
+key C
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+press A
+release W
+wait .15
+rider WestInduction
+release A
+untilmode 0
+air
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2SlideJumpTap
+include BridgeHeadApproach
+view 0 0
+pressatx 3670 C
+untilx 3940
+view 18 0
+pressatx 3980 SpaceBar
+release C
+release SpaceBar
+wait .58
+release W
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1W2SlideJumpHold
+include BridgeHeadApproach
+view 0 0
+pressatx 3670 C
+untilx 3940
+view 18 0
+pressatx 3980 SpaceBar
+release C
+wait .58
+release SpaceBar
+release W
+motionend
+waitsave

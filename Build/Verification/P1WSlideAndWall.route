@@ -1,0 +1,252 @@
+new
+ready
+motionbegin P1WFlat
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+release W
+halt
+viewat 4780 -425 470 5510 216 235 65
+wait .8
+flowshot P1W_EastOverview
+viewat 4730 -180 765 5295 262 290 80
+wait .65
+flowshot P1W_EastEavesWide
+backview
+key LeftShift
+view 0 0
+press W
+untilx 3705
+wait .36
+gateblocked 3780
+key C
+noslide
+release W
+walk 3080 0 14
+halt
+view 0 0
+shoton Slide P1W_Slide .20
+press W
+untilx 3390
+key C
+untilmode 5
+untilx 3860
+untilmode 0
+release W
+halt
+motionend
+waitsave
+title
+new
+ready
+shoton WallStep P1W_EastPOV .02 EastEaves
+motionbegin P1WNormal
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view -8 0
+untilx 3575
+key C
+untilx 3895
+press A
+untilx 4115
+press SpaceBar
+untilmode 6
+rider WestInduction
+release A
+release SpaceBar
+view 9 0
+untilx 4575
+flowshot P1W_WestPreview
+view 0 0
+untilx 4740
+key SpaceBar
+key LeftShift
+untilmode 6
+rider EastEaves
+untilx 6240
+ground
+checkpoint RootFar
+has Grapple
+lacks PulseReady
+walk 6440 0
+ground
+realm 0
+view 0 5
+press W
+catch SpanHoist
+release W
+arrival 7950 0 505
+key LeftShift
+catch BellOnChain
+arrival 9275 0 720
+has PulseReady
+key LeftShift
+view 0 0
+press W
+untilx 9900
+faceactor NorthWelder
+key LeftMouseButton
+groundcounter NorthWelder
+view 0 0
+untilx 10835
+key LeftShift
+untilx 11100
+faceactor SpringLizard
+key LeftMouseButton
+groundcounter SpringLizard
+view 0 0
+untilx 12350
+checkpoint IntakePost
+key LeftShift
+untilx 12450
+catch IntakeRail
+release W
+untilx 13965
+key LeftShift
+ground
+landingrange 14200 14970 970 981
+release W
+halt
+realm 0
+viewat 13820 -680 1375 14850 430 1045 77
+wait .7
+flowshot P1W_LookoutIron
+backview
+realm 1
+viewat 13820 -680 1375 14850 430 1045 77
+wait .7
+flowshot P1W_LookoutCloud
+backview
+view 0 0
+press W
+untilx 14775
+key C
+untilx 15045
+catch HomeBell
+release W
+arrival 15650 0 1210
+has ReachedOldStreet
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1WLate
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view -8 0
+untilx 3575
+key C
+untilx 3895
+press A
+untilx 4115
+press SpaceBar
+untilmode 6
+rider WestInduction
+release A
+release SpaceBar
+view 0 0
+untilx 4740
+key SpaceBar
+shiftatwall EastEaves 17
+untilmode 6
+rider EastEaves
+untilx 6240
+ground
+checkpoint RootFar
+has Grapple
+lacks PulseReady
+walk 6440 0
+ground
+realm 0
+view 0 5
+press W
+catch SpanHoist
+release W
+arrival 7950 0 505
+key LeftShift
+catch BellOnChain
+arrival 9275 0 720
+has PulseReady
+key LeftShift
+view 0 0
+press W
+untilx 9900
+faceactor NorthWelder
+key LeftMouseButton
+groundcounter NorthWelder
+view 0 0
+untilx 10835
+key LeftShift
+untilx 11100
+faceactor SpringLizard
+key LeftMouseButton
+groundcounter SpringLizard
+view 0 0
+untilx 12350
+checkpoint IntakePost
+key LeftShift
+untilx 12450
+catch IntakeRail
+release W
+untilx 13965
+key LeftShift
+view 0 0
+untily 681
+key LeftShift
+press W
+untilmode 6
+rider GateInduction
+view 0 0
+untilx 14985
+key SpaceBar
+view -20 0
+untilx 15520
+ground
+has ReachedOldStreet
+release W
+motionend
+waitsave

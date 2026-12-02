@@ -1,0 +1,16 @@
+continue
+ready
+checkpoint StreetMouth
+motionbegin P1GStreetRecovery
+ground
+realm 0
+view 0 0
+press W
+untilx 16040
+press C
+untilx 16840
+slopesafe
+untilx 18640
+recover safe
+motionend
+waitsave

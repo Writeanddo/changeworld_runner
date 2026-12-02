@@ -1,11 +1,11 @@
 fixture 0 BridgeHead 0 Awake Shifted Grapple
 wait .55
-jump
-wait .09
+key SpaceBar
+key LeftShift
+side 1
+key LeftShift
+wait .15
+side 0
+wait .16
 shift
-reject
-wait .59
-reject
-wait .23
-shift
-wait .7
+side 1

@@ -17,137 +17,65 @@ shot 03-Keycap
 handdetail Glove 48 -89 43 0
 shot 03-Gauntlet
 backview
-walk 860 0
-key LeftShift
-walk 2480 0
-face 2860 0 310
-shot 04-CloudNorthBridge
-detail RiverArch 1230 -67 12 390
-shot 05-CarvedArch
-backview
-detail CarvedParapet 350 -60 19 2
-shot 05-CarvedParapet
-backview
-viewat 1480 -152 142 2020 3 272 61
-shot 04-GateDetail
-backview
-viewat 7550 -2600 590 7850 -4290 334 56
-shot 05-RiverVault
-backview
-measure NorthBridge
-walk 3360 0
-realm 0
-walk 4750 80
-endmeasure
-detail RivetSpan 660 71 12 398
-shot 06-Rivets
-backview
-viewat 4427 -482 120 4543 -205 17 55
-shot 06-SteelJoint
-backview
-viewat 4798 -733 211 4558 -195 -21 59
-shot 06-SteelGallery
-backview
-walk 5690 177
-ground
-view 3 -4
-key LeftMouseButton
-shot 08-PulseIron
-wait .65
-walk 6010 240
-portrait NorthWelder 455 39 17
-shot 07-WeldSpider
-backview
-walk 6215 266
-faceactor NorthWelder
-motionbegin SpiderImpulse
-key LeftMouseButton
-impulse NorthWelder
-stunned NorthWelder
-shot 08-Arc
-realm 1
-walk 7270 385 105
-motionend
-walk 8640 422
-ground
-view 0 -4
-key LeftMouseButton
-shot 10-PulseCloud
-wait .75
-walk 9080 406
-portrait SpringLizard 515 46 19
-shot 09-Lizard
-backview
-walk 9155 407
-faceactor SpringLizard
-key LeftMouseButton
-impulse SpringLizard
-shot 10-AirLens
-realm 0
-walk 10100 282 115
-walk 10570 238
-realm 1
-walk 11440 94
-realm 0
-walk 12950 0
-realm 1
-walk 14050 0
-realm 0
-walk 16250 0
+include NorthBridgeCrossing
 has Grapple
 lacks BridgeBoth
-wait .35
-face 19870 0 555
+view 0 -3
+press W
+realm 0
+untilx 17960
+catch CraneClip
+untilx 19820
+view 0 -4
+release W
+ground
+halt
+walk 22415 505
+halt
 portrait RooftopHound 438 -36 13
 shot 13-Hound
 backview
+key SpaceBar
 realm 1
 portrait RoofGuardian 403 -34 9
 shot 14-Lion
 backview
 realm 0
-walk 18340 0
-face 19870 0 555
-key RightMouseButton
-wait 1.15
-walk 21970 360
+walk 22415 505
+key SpaceBar
 realm 1
 walk 22370 470
 view 5 6
 shot 11-OldStreet
-face 23950 620 855
-press W
-key RightMouseButton
-untilx 24385
+catch HighLantern
+ground
+walk 24500 650
 realm 0
-face 25920 -110 887
+faceactor FoundryHook
 aimed FoundryHook
 key Tab
 shot 12-Resonance
-catch FoundryHook
-untilx 26190
-realm 1
-face 27900 390 1057
 measure StreetRoofChain
-catch SilkMarket
-untilx 28060
-realm 0
-face 29750 -210 952
-catch PumpClip
-untilx 29990
-realm 1
-face 31630 310 1057
-catch MapleLamp
-untilx 31775
-realm 0
-face 33420 45 757
-catch ValveDavit
-untilx 33460
-release W
-endmeasure
-walk 33840 -80
+catch FoundryHook
+stamp GrappleReach
 ground
-halt
+walk 26300 -145
+realm 1
+catch SilkMarket
+ground
+walk 28260 420
+realm 0
+catch PumpClip
+ground
+walk 30110 -230
+realm 1
+catch MapleLamp
+ground
+walk 31980 330
+realm 0
+catch ValveDavit
+ground
+endmeasure
 walk 33865 -100
 halt
 view 165 11

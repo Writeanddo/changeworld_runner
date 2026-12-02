@@ -1,0 +1,105 @@
+new
+ready
+motionbegin NorthBridgeProRoute
+measure NorthBridgeProRoute
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2420
+key LeftShift
+key SpaceBar
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 3 0
+untilx 3640
+press C
+untilx 4210
+view 0 0
+pressatx 4420 SpaceBar
+key LeftShift
+untilx 4990
+view -11 0
+release C
+untilmode 6
+rider EastEaves
+release SpaceBar
+pressatx 5690 SpaceBar
+wait .15
+release SpaceBar
+view 0 0
+untilx 6240
+ground
+checkpoint RootFar
+has Grapple
+lacks PulseReady
+realm 0
+catch SpanHoist
+untilx 7150
+key SpaceBar
+air
+key LeftShift
+air
+catch BellOnChain
+release W
+arrival 9275 0 720
+has PulseReady
+key LeftShift
+view 4 0
+press W
+untilx 9740
+view 10 0
+untilx 9850
+key SpaceBar
+untilx 10055
+view 10 -23
+key LeftMouseButton
+impulse NorthWelder
+view 10 0
+untilx 10560
+ground
+landingrange 10400 11140 1030 1041
+view 0 0
+untilx 10690
+view -33 -8
+untilx 11085
+key LeftShift
+view -9 -35
+untilx 11225
+air
+faceactor SpringLizard
+key LeftMouseButton
+impulse SpringLizard
+view -11 0
+untilx 12200
+view 0 0
+ground
+checkpoint IntakePost
+key LeftShift
+catch IntakeRail
+release W
+untilx 13965
+key LeftShift
+view 0 0
+untily 681
+key LeftShift
+press W
+untilmode 6
+rider GateInduction
+view 0 0
+untilx 14985
+key SpaceBar
+view -20 0
+untilx 15520
+ground
+has ReachedOldStreet
+release W
+endmeasure
+motionend
+waitsave

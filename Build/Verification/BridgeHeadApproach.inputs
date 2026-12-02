@@ -1,0 +1,17 @@
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift

@@ -1,0 +1,150 @@
+new
+ready
+motionbegin NorthBridgeSafetyChecks
+view 0 0
+press W
+untilx 350
+brakecheck release
+press W
+untilx 720
+brakecheck reverse
+press W
+untilx 1080
+has Awake
+press C
+key RightMouseButton
+key LeftMouseButton
+lockedskills
+release C
+release W
+deckprobe 0 900 0 0 1
+deckprobe 1 900 0 0 0
+deckprobe 0 1600 0 0 0
+deckprobe 1 1600 0 0 1
+deckprobe 0 2150 0 0 1
+deckprobe 0 2700 0 0 0
+deckprobe 1 3970 0 145 0
+deckprobe 0 3970 0 145 1
+deckprobe 0 4500 0 145 0
+deckprobe 1 5400 0 210 0
+deckprobe 0 7450 0 240 0
+deckprobe 1 7450 0 240 0
+deckprobe 0 7950 0 415 1
+deckprobe 1 7950 0 415 1
+deckprobe 0 10150 0 695 1
+deckprobe 1 10150 0 695 0
+deckprobe 0 11780 0 595 0
+deckprobe 1 11780 0 595 1
+deckprobe 0 13250 0 550 0
+deckprobe 1 13250 0 550 0
+press W
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 0 0
+untilx 3660
+wait .35
+gateblocked 3760
+press C
+untilx 3900
+release C
+untilmode 0
+untilx 4245
+press SpaceBar
+untilmode 6
+rider WestInduction
+release SpaceBar
+pressatx 5080 LeftShift
+release LeftShift
+untilmode 6
+rider EastEaves
+untilx 6240
+ground
+checkpoint RootFar
+has Grapple
+lacks PulseReady
+walk 6500 0 12
+ground
+faceactor BellOnChain
+key RightMouseButton
+nohook
+stamp BellOutOfRange
+realm 0
+press W
+catch SpanHoist
+release W
+arrival 7950 0 505
+key LeftShift
+catch BellOnChain
+arrival 9275 0 720
+has PulseReady
+key LeftShift
+view 0 0
+press W
+untilx 10222
+wait .25
+guardstop NorthWelder 10300
+faceactor NorthWelder
+key LeftMouseButton
+groundcounter NorthWelder
+release W
+walk 10155 172 12
+view 0 0
+press W
+untilx 10240
+press C
+untilmode 5
+untilx 10290
+key SpaceBar
+release C
+untilx 10520
+release W
+halt
+ground
+landingrange 10300 10945 779 791
+stamp GalleryBelow
+walk 10685 0
+view 0 0
+press W
+untilx 10835
+key LeftShift
+untilx 11100
+faceactor SpringLizard
+key LeftMouseButton
+groundcounter SpringLizard
+view 0 0
+untilx 12350
+checkpoint IntakePost
+key LeftShift
+untilx 12450
+catch IntakeRail
+release W
+untilx 14042
+wait .65
+railstopped
+stamp RailEndHeld
+key LeftShift
+ground
+landingrange 14200 14970 970 981
+view 0 0
+press W
+untilx 14775
+press C
+untilmode 5
+untilx 15045
+catch HomeBell
+release C
+release W
+arrival 15650 0 1210
+has ReachedOldStreet
+motionend
+waitsave

@@ -1,0 +1,17 @@
+screen 0
+key Enter
+ready
+wait 7.4
+walk 960 0
+key LeftShift
+walk 1850 0
+halt
+wait 5.1
+bookmark 2427 0 92 3 2 86
+wait 1.6
+shot P1_C2_Cloud
+key LeftShift
+wait 1.6
+shot P1_C2_Iron
+backview
+renderstate

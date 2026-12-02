@@ -3,6 +3,7 @@ import math
 import wave
 from pathlib import Path
 import numpy as np
+from kinetic_audio import render_contacts
 
 root=Path(__file__).resolve().parents[2]/"Saved"/"SourceArt"
 root.mkdir(parents=True,exist_ok=True)
@@ -19,16 +20,10 @@ def tone(name,duration,notes,decay,noise=.0,sweep=0):
     env=np.minimum(t/.014,1)*np.exp(-decay*t)*np.minimum((duration-t)/.05,1)
     write(name,(a+random.normal(0,noise,len(t)))*env)
 tone("Bell",5.6,[(146.8,.26),(303,.12),(412,.1),(616,.06),(882,.025)],.75)
-tone("Shift",.48,[(240,.14),(495,.1),(1020,.055)],4,.018,1250)
+render_contacts(root)
 tone("Denied",.20,[(109,.22),(216,.10)],9,.02,-50)
-tone("Metal",.5,[(315,.22),(730,.11),(1402,.055)],8,.08)
-tone("Hook",.62,[(156,.19),(706,.12)],5,.055,820)
-tone("Silk",.75,[(330,.14),(494,.12),(744,.06)],3,.03,250)
-tone("Pulse",.42,[(123,.29),(493,.12)],7,.13,-150)
-tone("Wave",.59,[(109,.27),(217,.17)],5,.08,-66)
 tone("Vent",1.4,[(92,.16),(180,.1)],1.9,.13,48)
 tone("Grow",2.2,[(72,.2),(154,.13),(313,.08)],1.1,.11,46)
-tone("Strike",.42,[(91,.22),(186,.12)],9,.11,-30)
 tone("Hurt",.86,[(72,.22),(91,.13)],4,.09,-20)
 tone("Page",.26,[(556,.09),(833,.07)],9,.02,0)
 tone("Air",.62,[(440,.045),(661,.025)],4,.015,280)

@@ -1,0 +1,168 @@
+new
+ready
+motionbegin P1WJumpTap
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 0 0
+untilx 3575
+key LeftControl
+untilx 3875
+key SpaceBar
+wait .49
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1WJumpHold
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 0 0
+untilx 3575
+key C
+untilx 3875
+press SpaceBar
+wait .56
+release SpaceBar
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1WSlideBrake
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view 0 0
+untilx 3350
+key C
+release W
+press S
+untilmode 0
+release S
+wait .15
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1WWallBrake
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view -8 0
+untilx 3575
+key C
+untilx 3895
+press A
+untilx 4115
+press SpaceBar
+untilmode 6
+rider WestInduction
+release A
+release SpaceBar
+view 0 0
+release W
+untilmode 0
+air
+stamp WallBrakeExit
+motionend
+waitsave
+title
+new
+ready
+motionbegin P1WWallStrafe
+view 0 0
+press W
+untilx 1090
+has Awake
+lacks SlideWall
+key LeftShift
+untilx 1900
+key LeftShift
+untilx 2500
+key SpaceBar
+untilx 2710
+air
+key LeftShift
+untilx 3260
+has SlideWall
+lacks Grapple
+key LeftShift
+view -8 0
+untilx 3575
+key C
+untilx 3895
+press A
+untilx 4115
+press SpaceBar
+untilmode 6
+rider WestInduction
+release A
+release SpaceBar
+view 0 0
+press D
+untilmode 0
+air
+stamp WallOutsideExit
+release D
+motionend
+waitsave

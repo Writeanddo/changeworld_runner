@@ -98,9 +98,15 @@ void ARealmNode::BeginPlay()
         const int32 Ring=Body->GetMaterialIndex(TEXT("ThermalPulse"));
         if(Ring!=INDEX_NONE)WellLight=Body->CreateDynamicMaterialInstance(Ring);
     }
+    if(Kind==ERealmKind::RunWall)
+    {
+        ConfigureShell(Shell,Side,true,false);
+        Shell->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable,0));
+        Shell->CanCharacterStepUpOn=ECB_No;
+    }
     Game=GetWorld()->GetAuthGameMode<ARealmGame>();
     if (Game) Game->Register(this);
-    SetActorTickEnabled(IsThreat() || Kind==ERealmKind::TreeBridge || Kind==ERealmKind::Wind || Kind==ERealmKind::Rift || Kind==ERealmKind::Guide || Kind==ERealmKind::Beacon || Kind==ERealmKind::ThermalWell);
+    SetActorTickEnabled(IsThreat() || Kind==ERealmKind::TreeBridge || Kind==ERealmKind::Wind || Kind==ERealmKind::Rift || Kind==ERealmKind::Guide || Kind==ERealmKind::Beacon || Kind==ERealmKind::ThermalWell || Kind==ERealmKind::RunWall);
 }
 bool ARealmNode::Contains(const FVector& P,float Extra) const
 {
@@ -149,6 +155,7 @@ void ARealmNode::Apply(bool Restore)
 {
     if (!Game) return;
     bool Here=IsActive();
+    if(Here && Kind==ERealmKind::RunWall)ShowWallOutline(false);
     if (bVisibleRealm && !Here) bEligible=false;
     if (Kind==ERealmKind::TreeBridge)
     {
@@ -170,7 +177,8 @@ void ARealmNode::Apply(bool Restore)
     if (Kind==ERealmKind::Jammer) Effect->SetVisibility(!Game->Has(Key));
     if (IsThreat())
     {
-        const bool Support=(Kind==ERealmKind::Spider && Attack==EStrike::Stunned) || (Kind==ERealmKind::Thorns && Attack!=EStrike::Stunned);
+        const bool Lane=ActorHasTag("LaneGuard");
+        const bool Support=Lane ? Attack!=EStrike::Stunned : (Kind==ERealmKind::Spider && Attack==EStrike::Stunned) || (Kind==ERealmKind::Thorns && Attack!=EStrike::Stunned);
         ConfigureShell(Shell,Side,Support,Here);
     }
     
@@ -182,7 +190,7 @@ void ARealmNode::SetPhase(EStrike Phase,float Seconds)
 {
     Attack=Phase; Clock=Seconds;
     if (Phase==EStrike::Windup) { ++AttackIndex; bEligible=IsActive(); }
-    if (Phase==EStrike::Strike && IsActive()) Game->Sound(Kind==ERealmKind::Lizard ? "Vent" : "Strike",&Home,.7f);
+    if (Phase==EStrike::Strike && IsActive() && (!ActorHasTag("LaneGuard") || (Game->Walker() && FVector::DistSquared(Home,Game->Walker()->GetActorLocation())<FMath::Square(1600.)))) Game->Sound(Kind==ERealmKind::Lizard ? "Vent" : "Strike",&Home,.7f);
     Effect->SetVisibility(Kind==ERealmKind::Thorns || Phase==EStrike::Strike || Phase==EStrike::Windup);
     if(ThreatRig)
     {
@@ -213,7 +221,8 @@ void ARealmNode::ResetEncounter()
     Body->SetRelativeRotation(BaseRotation); Body->SetRelativeScale3D(BaseScale);
     Effect->SetRelativeLocation(EffectOffset);Effect->SetRelativeScale3D(EffectScale);
     bEligible=false;
-    SetPhase(EStrike::Idle,.28f);
+    if(ActorHasTag("LaneGuard")){++AttackIndex;SetPhase(EStrike::Strike,0);}
+    else SetPhase(EStrike::Idle,.28f);
 }
 void ARealmNode::EmitCue(FName Clip, float Gain)
 {
@@ -232,7 +241,7 @@ bool ARealmNode::Counter(ARealmWalker* Walker)
     }
     else if (IsThreat() && Attack!=EStrike::Stunned)
     {
-        bEligible=false; SetPhase(EStrike::Stunned,4);
+        bEligible=false; SetPhase(EStrike::Stunned,4);URealmEffects::Clear(Flow);URealmEffects::Clear(Leaves);
         if (Kind==ERealmKind::Spider) Game->Mark("SpiderCounter",false);
         if(Kind!=ERealmKind::Thorns) Body->SetRelativeScale3D(BaseScale);
     }
@@ -244,6 +253,11 @@ bool ARealmNode::IsHazardousAt(const FVector& Point) const
     if (!IsActive() || Attack!=EStrike::Strike || !bEligible || Kind==ERealmKind::Thorns) return false;
     if (Kind==ERealmKind::Hound || Kind==ERealmKind::Lion)
         return FVector::DistSquared2D(Point,GetActorLocation())<FMath::Square(Kind==ERealmKind::Lion ? 220. : 135.) && FMath::Abs(Point.Z-GetActorLocation().Z)<180;
+    if(ActorHasTag("LaneGuard"))
+    {
+        const FVector Gap=(Point-Shell->GetComponentLocation()).GetAbs()-Shell->GetScaledBoxExtent();
+        return Gap.X<=40 && Gap.Y<=28 && Gap.Z<=62;
+    }
     return Contains(Point,25);
 }
 void ARealmNode::ThreatStep(float RealDt,float LocalDt,ARealmWalker* Walker)
@@ -285,6 +299,25 @@ void ARealmNode::ThreatStep(float RealDt,float LocalDt,ARealmWalker* Walker)
         const FBox Support=Shell->Bounds.GetBox();
         const bool InThorns=Kind==ERealmKind::Thorns && Support.Intersect(Walker->GetCapsuleComponent()->Bounds.GetBox());
         if(Clock<=0 && !(IsActive() && InThorns))ResetEncounter();
+        return;
+    }
+    if(ActorHasTag("LaneGuard"))
+    {
+        const bool Here=IsActive();
+        bEligible=Here;
+        const float Half=Shell->GetScaledBoxExtent().Y-12;
+        if(Here && FVector::DistSquared(Home,Walker->GetActorLocation())<FMath::Square(3500.))
+        {
+            const FLinearColor Tint=Kind==ERealmKind::Spider ? FLinearColor(1,.21,.035) : FLinearColor(1,.38,.065);
+            const float Flicker=FMath::Sin(Game->Now()*18.+Home.X)*5.;
+            const FVector A=Home+FVector(-20,-Half,-26+Flicker), B=Home+FVector(-20,Half,74-Flicker);
+            Game->FX->Filament(Flow,FlowInk,A,B,Tint,Kind==ERealmKind::Spider?10.f:26.f,6.f);
+            Game->FX->Filament(Leaves,FieldInk,Home+FVector(-22,-Half,78-Flicker),
+                Home+FVector(-22,Half,-22+Flicker),Tint,Kind==ERealmKind::Spider?7.f:16.f,3.f);
+            PoseThreat(.78f+.18f*FMath::Sin(Game->Now()*5.),0);
+            if(IsHazardousAt(Walker->GetActorLocation()))Walker->Hurt(this,AttackIndex);
+        }
+        else {URealmEffects::Clear(Flow);URealmEffects::Clear(Leaves);}
         return;
     }
     if (Kind==ERealmKind::Thorns) return;
@@ -345,6 +378,21 @@ void ARealmNode::Advance(float RealDt,float LocalDt)
 {
     auto* Walker=Game ? Game->Walker() : nullptr;
     if (!Walker || !Game->InPlay()) return;
+    if(ActorHasTag("RailBreak"))
+    {
+        if(!IsActive() || FVector::DistSquared(Home,Walker->GetActorLocation())>FMath::Square(2400.))
+        {URealmEffects::Clear(Flow);return;}
+        Clock-=RealDt;
+        const float Pulse=.5f+.5f*FMath::Sin(Game->Now()*14.f);
+        Game->FX->Filament(Flow,FlowInk,Home-FVector(0,118,0),Home+FVector(0,118,0),
+            FLinearColor(2.5f,.055f,.008f),2.f+Pulse*4.f,5.f);
+        if(Clock<=0)
+        {
+            Game->FX->Emit("ArcBurst",Home+FVector(0,(AttackIndex++%2 ? 118 : -118),0),FVector::UpVector);
+            Clock=.44f;
+        }
+        return;
+    }
     if(Kind==ERealmKind::ThermalWell)
     {
         if(!IsActive())return;
@@ -359,11 +407,21 @@ void ARealmNode::Advance(float RealDt,float LocalDt)
         else Body->SetRelativeScale3D(BaseScale*FVector(1,1,.24f+1.08f*Charge));
         return;
     }
+    if(Kind==ERealmKind::Wind && Destination.Z>3000)
+    {
+        if(!IsActive() || FVector::DistSquared(Home,Walker->GetActorLocation())>FMath::Square(4200.))
+        {URealmEffects::Clear(Flow);URealmEffects::Clear(Leaves);return;}
+        const FVector Mouth=Home+EffectOffset;
+        const FVector Crown=Home+FVector(240,95,Extent.Z-30);
+        Game->FX->Filament(Flow,FlowInk,Mouth,Crown,FLinearColor(.34f,.88f,.73f),56.f,5.f);
+        if(!IsValid(Leaves))Leaves=Game->FX->Emit("DriftingLeaves",FMath::Lerp(Mouth,Crown,.62),(Crown-Mouth).GetSafeNormal(),true);
+        return;
+    }
     if(Kind==ERealmKind::Guide || Kind==ERealmKind::Beacon)
     {
         if(!Game->FX)return;
         bool Beacon=Kind==ERealmKind::Beacon,Iron=Game->Active==ERealmSide::Iron;
-        const bool BridgeVista=Beacon && !Game->Has("Grapple");
+        const bool BridgeVista=Beacon && !Game->Has("ReachedOldStreet");
         const FVector A=BridgeVista ? FVector(11200,2600,Iron ? 3690 : 4870) : Home;
         const FVector B=A+Destination*(BridgeVista ? .28f : 1.f);
         const bool Show=IsActive() && (Beacon || FVector::DistSquared(Walker->GetActorLocation(),FMath::ClosestPointOnSegment(Walker->GetActorLocation(),A,B))<FMath::Square(2800.));
@@ -401,9 +459,36 @@ void ARealmNode::Advance(float RealDt,float LocalDt)
         Body->SetRelativeLocation(BodyOffset+FVector(310*T,0,0)); Body->SetRelativeRotation(BaseRotation+FRotator(-18*(1-T),0,0));
     }
 }
+void ARealmNode::ShowWallOutline(bool Show)
+{
+    if(Show==!WallOutline.IsEmpty())return;
+    if(!Show)
+    {
+        for(auto& Line:WallOutline)URealmEffects::Clear(Line);
+        WallOutline.Reset();WallInk.Reset();return;
+    }
+    const auto T=GetActorTransform();
+    const FVector Corners[]={T.TransformPosition(FVector(-Extent.X,0,-Extent.Z)),T.TransformPosition(FVector(Extent.X,0,-Extent.Z)),
+        T.TransformPosition(FVector(Extent.X,0,Extent.Z)),T.TransformPosition(FVector(-Extent.X,0,Extent.Z))};
+    const FLinearColor Tint=Side==ERealmSide::Iron ? FLinearColor(.15,.80,.91) : FLinearColor(1.35,.67,.22);
+    WallOutline.SetNum(4);WallInk.SetNum(4);
+    for(int32 I=0;I<4;++I)Game->FX->Filament(WallOutline[I],WallInk[I],Corners[I],Corners[(I+1)%4],Tint,8.f,0.f);
+}
+
 void ARealmNode::Tick(float Dt)
 {
     Super::Tick(Dt);
+    if(Kind==ERealmKind::RunWall)
+    {
+        auto* W=Game ? Game->Walker() : nullptr;
+        bool Show=false;
+        if(W && Game->InPlay() && !IsActive())
+        {
+            const FVector P=GetActorTransform().InverseTransformPosition(W->GetActorLocation());
+            Show=FBox(FVector(-Extent.X,0,-Extent.Z),FVector(Extent.X,0,Extent.Z)).ComputeSquaredDistanceToPoint(P)<=FMath::Square(2800.);
+        }
+        ShowWallOutline(Show);return;
+    }
     if (!Game || !Game->InPlay()) return;
     const float Real=GetWorld()->GetDeltaSeconds();
     const double End=Game->Now(), Start=End-Real;
@@ -439,5 +524,6 @@ void ARealmNode::Use(ARealmWalker* Walker)
 void ARealmNode::EndPlay(const EEndPlayReason::Type Reason)
 {
     URealmEffects::Clear(Flow);URealmEffects::Clear(Leaves);
+    ShowWallOutline(false);
     Super::EndPlay(Reason);
 }

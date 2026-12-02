@@ -154,27 +154,47 @@ int32 URealmOverlay::NativePaint(const FPaintArgs&,const FGeometry& Geo,const FS
     }
     if(Host->EndingStart<=0)
     {
-        const bool Locked=P->AimHook && Host->Has("Grapple");
-        FVector2D Dest=FVector2D::ZeroVector;
+        const float CX=W*.5f,CY=H*.5f;
+        if(P->SpeedEffect>.015f && Host->bShakes)
+        {
+            for(int I=0;I<24;++I)
+            {
+                const float Angle=I*2.399963f+.17f;
+                const FVector2f Axis(FMath::Cos(Angle),FMath::Sin(Angle));
+                const float Edge=1.f/FMath::Max(FMath::Abs(Axis.X)/CX,FMath::Abs(Axis.Y)/CY);
+                const float Phase=FMath::Frac(float(Now*.85+I*.618));
+                const float Dist=Edge*(.77f+.25f*Phase);
+                const FVector2f Start=FVector2f(CX,CY)+Axis*Dist;
+                Line({Start,Start+Axis*(9+24*P->SpeedEffect)},Ink.CopyWithNewOpacity(.22f*P->SpeedEffect*FMath::Sin(PI*Phase)),.85f);
+            }
+        }
+        const bool Pull=P->Move()->CustomMovementMode==Magnetic || P->Move()->CustomMovementMode==Silk;
+        const ARealmNode* Anchor=Pull ? P->Move()->Target.Get() : P->AimHook.Get();
+        auto* PC=GetOwningPlayer();int32 SX=0,SY=0;PC->GetViewportSize(SX,SY);
+        FVector2D Pixel;
+        const bool Locked=Anchor && Host->Has("Grapple") && SX>0 && SY>0 &&
+            PC->ProjectWorldLocationToScreen(Anchor->GetActorLocation(),Pixel);
+        const float Blend=1-FMath::Exp(-Dt*18);
         if(Locked)
         {
-            auto* PC=GetOwningPlayer();int32 SX=0,SY=0;PC->GetViewportSize(SX,SY);
-            FVector2D Pixel;
-            if(SX>0 && SY>0 && PC->ProjectWorldLocationToScreen(P->AimHook->GetActorLocation(),Pixel))
-                Dest=FVector2D(Pixel.X*W/SX-W*.5,Pixel.Y*H/SY-H*.5).GetClampedToMaxSize(65)*.30;
+            const FVector2D Dest(Pixel.X*W/SX-CX,Pixel.Y*H/SY-CY);
+            AimOffset=LockAmount<.045f ? Dest : FMath::Lerp(AimOffset,Dest,Blend);
         }
-        const float Blend=1-FMath::Exp(-Dt*13);
-        AimOffset+=(Dest-AimOffset)*Blend;LockAmount=FMath::Lerp(LockAmount,Locked ? 1.f : 0.f,Blend);
-        const float X=W*.5+AimOffset.X,Y=H*.5+AimOffset.Y;
+        LockAmount=FMath::Lerp(LockAmount,Locked ? 1.f : 0.f,Blend);
+        const float X=CX,Y=CY;
         Image(Dot,X-1.6f,Y-1.6f,3.2f,3.2f,Ink.CopyWithNewOpacity(.82f));
         if(LockAmount>.015f)
         {
-            const float Radius=9+(1-LockAmount)*11;
+            const float Radius=11+(1-LockAmount)*9+1.4f*FMath::Sin(Now*4);
             for(float Half:{0.f,PI})
             {
                 TArray<FVector2f> Points;
-                for(int I=0;I<=14;++I){const float A=Half-.83f+1.66f*I/14;Points.Emplace(X+Radius*FMath::Cos(A),Y+Radius*FMath::Sin(A));}
-                Line(MoveTemp(Points),Accent.CopyWithNewOpacity(LockAmount*.91f),1.2f);
+                for(int I=0;I<=18;++I)
+                {
+                    const float A=Half-1.05f+2.1f*I/18;
+                    Points.Emplace(CX+AimOffset.X+Radius*FMath::Cos(A),CY+AimOffset.Y+Radius*FMath::Sin(A));
+                }
+                Line(MoveTemp(Points),Accent.CopyWithNewOpacity(LockAmount*.96f),1.5f);
             }
         }
         const FString Hint=Host->Hint();
